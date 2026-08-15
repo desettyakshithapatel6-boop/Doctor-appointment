@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBook - Doctor Appointment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8fa;
+            color: #1d2939;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #087f73;
+        }
+
+        .navbar button {
+            border: none;
+            background: none;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .admin-btn {
+            background: #087f73 !important;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+        }
+
+        /* HERO */
+        .hero {
+            background: #eaf8f6;
+            padding: 70px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: #087f73;
+        }
+
+        .hero p {
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        .search {
+            margin-top: 25px;
+            background: white;
+            padding: 8px;
+            border-radius: 10px;
+            display: flex;
+        }
+
+        .search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px;
+        }
+
+        .search button {
+            background: #087f73;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .hero-box {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px #dce7e5;
+        }
+
+        .hero-box span {
+            font-size: 70px;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 60px 8%;
+        }
+
+        .section h2 {
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .tag {
+            color: #087f73;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* DOCTORS */
+        .doctor-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .doctor {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #e2e7eb;
+        }
+
+        .doctor-img {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #dff4f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .doctor h3 {
+            margin-bottom: 8px;
+        }
+
+        .speciality {
+            color: #087f73;
+            margin-bottom: 15px;
+        }
+
+        .doctor-info {
+            color: #667085;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #087f73;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .book-btn:hover {
+            background: #05665c;
+        }
+
+        /* APPOINTMENTS */
+        .appointment {
+            background: white;
+            padding: 20px;
+            margin: 12px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        .confirmed {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* ADMIN */
+        #adminPage {
+            display: none;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            background: #073f3a;
+            color: white;
+            padding: 25px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+        }
+
+        .sidebar button {
+            width: 100%;
+            padding: 14px;
+            margin: 5px 0;
+            border: none;
+            background: transparent;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 7px;
+        }
+
+        .sidebar button:hover {
+            background: #0b5d55;
+        }
+
+        .admin-content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        .stat h2 {
+            color: #087f73;
+            margin-top: 10px;
+        }
+
+        /* TABLE */
+        .table-box {
+            background: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #f5f8fa;
+        }
+
+        .approve {
+            background: #dff5e7;
+            color: green;
+            border: none;
+            padding: 7px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reject {
+            background: #ffe1e1;
+            color: red;
+            border: none;
+            padding: 7px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            width: 420px;
+            max-width: 100%;
+            border-radius: 15px;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #087f73;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .close {
+            float: right;
+            background: none !important;
+            color: #333 !important;
+            width: auto !important;
+            font-size: 20px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 800px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .doctor-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sidebar {
+                width: 180px;
+            }
+
+            .navbar nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= USER PAGE ================= -->
+
+<div id="userPage">
+
+    <header class="navbar">
+        <div class="logo">🩺 MediBook</div>
+
+        <nav>
+            <button>Home</button>
+            <button onclick="scrollToDoctors()">Doctors</button>
+            <button onclick="scrollToAppointments()">Appointments</button>
+            <button>About</button>
+            <button>Contact</button>
+        </nav>
+
+        <button class="admin-btn" onclick="showAdmin()">
+            Admin
+        </button>
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-text">
+            <small class="tag">YOUR HEALTH, OUR PRIORITY</small>
+
+            <h1>
+                Find the right doctor
+                <br>
+                <span>for your health.</span>
+            </h1>
+
+            <p>
+                Book appointments with trusted doctors quickly and easily.
+                Choose your doctor, select your convenient time and get
+                professional healthcare.
+            </p>
+
+            <div class="search">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search doctor or specialization..."
+                    onkeyup="searchDoctors()"
+                >
+
+                <button>Search</button>
+            </div>
+        </div>
+
+        <div class="hero-box">
+            <span>👨‍⚕️</span>
+            <h3>Professional Healthcare</h3>
+            <p>Trusted doctors at your fingertips.</p>
+        </div>
+
+    </section>
+
+
+    <!-- DOCTORS -->
+
+    <section class="section" id="doctors">
+
+        <small class="tag">OUR SPECIALISTS</small>
+
+        <h2>Find Your Doctor</h2>
+
+        <div class="doctor-container" id="doctorList">
+
+            <div class="doctor">
+                <div class="doctor-img">👨‍⚕️</div>
+
+                <h3>Dr. Ananya Rao</h3>
+
+                <p class="speciality">
+                    Cardiologist
+                </p>
+
+                <p class="doctor-info">
+                    ⭐ 4.9 Rating
+                </p>
+
+                <p class="doctor-info">
+                    Experience: 12 Years
+                </p>
+
+                <p class="doctor-info">
+                    Consultation Fee: ₹800
+                </p>
+
+                <button class="book-btn"
+                    onclick="openBooking('Dr. Ananya Rao','Cardiologist')">
+                    Book Appointment
+                </button>
+            </div>
+
+
+            <div class="doctor">
+                <div class="doctor-img">👩‍⚕️</div>
+
+                <h3>Dr. Priya Reddy</h3>
+
+                <p class="speciality">
+                    Pediatrician
+                </p>
+
+                <p class="doctor-info">
+                    ⭐ 4.8 Rating
+                </p>
+
+                <p class="doctor-info">
+                    Experience: 10 Years
+                </p>
+
+                <p class="doctor-info">
+                    Consultation Fee: ₹600
+                </p>
+
+                <button class="book-btn"
+                    onclick="openBooking('Dr. Priya Reddy','Pediatrician')">
+                    Book Appointment
+                </button>
+            </div>
+
+
+            <div class="doctor">
+                <div class="doctor-img">👨‍⚕️</div>
+
+                <h3>Dr. Rahul Sharma</h3>
+
+                <p class="speciality">
+                    Dermatologist
+                </p>
+
+                <p class="doctor-info">
+                    ⭐ 4.7 Rating
+                </p>
+
+                <p class="doctor-info">
+                    Experience: 9 Years
+                </p>
+
+                <p class="doctor-info">
+                    Consultation Fee: ₹500
+                </p>
+
+                <button class="book-btn"
+                    onclick="openBooking('Dr. Rahul Sharma','Dermatologist')">
+                    Book Appointment
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- APPOINTMENTS -->
+
+    <section class="section" id="appointments">
+
+        <small class="tag">YOUR BOOKINGS</small>
+
+        <h2>My Appointments</h2>
+
+        <div id="appointmentList">
+            <p>No appointments booked yet.</p>
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ================= ADMIN PAGE ================= -->
+
+<div id="adminPage">
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+
+            <h2>🩺 MediBook</h2>
+
+            <button>📊 Dashboard</button>
+            <button>📅 Appointments</button>
+            <button>👨‍⚕️ Doctors</button>
+            <button>👥 Patients</button>
+            <button>⚙️ Settings</button>
+
+            <button onclick="showUser()">
+                ← Back to User
+            </button>
+
+        </aside>
+
+
+        <main class="admin-content">
+
+            <div class="admin-header">
+
+                <div>
+                    <small class="tag">ADMIN PANEL</small>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <button
+                    class="book-btn"
+                    style="width:auto"
+                    onclick="addDoctor()">
+                    + Add Doctor
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats">
+
+                <div class="stat">
+                    <p>Total Appointments</p>
+                    <h2>248</h2>
+                </div>
+
+                <div class="stat">
+                    <p>Total Doctors</p>
+                    <h2>24</h2>
+                </div>
+
+                <div class="stat">
+                    <p>Total Patients</p>
+                    <h2>1,284</h2>
+                </div>
+
+                <div class="stat">
+                    <p>Pending</p>
+                    <h2>18</h2>
+                </div>
+
+            </div>
+
+
+            <!-- APPOINTMENT TABLE -->
+
+            <div class="table-box">
+
+                <h2>Recent Appointments</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTable">
+
+                        <tr>
+                            <td>APT001</td>
+                            <td>Rahul Kumar</td>
+                            <td>Dr. Ananya Rao</td>
+                            <td>11 Aug 2026</td>
+                            <td>10:00 AM</td>
+                            <td>Pending</td>
+
+                            <td>
+                                <button class="approve"
+                                    onclick="approve(this)">
+                                    ✓
+                                </button>
+
+                                <button class="reject"
+                                    onclick="reject(this)">
+                                    ✕
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>APT002</td>
+                            <td>Sneha Reddy</td>
+                            <td>Dr. Rahul Sharma</td>
+                            <td>11 Aug 2026</td>
+                            <td>11:00 AM</td>
+                            <td>Confirmed</td>
+
+                            <td>
+                                <button class="approve">
+                                    ✓
+                                </button>
+
+                                <button class="reject"
+                                    onclick="reject(this)">
+                                    ✕
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- ================= BOOKING MODAL ================= -->
+
+<div class="modal" id="bookingModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeBooking()">✕</button>
+
+        <h2>Book Appointment</h2>
+
+        <p id="selectedDoctor"></p>
+
+        <form onsubmit="confirmBooking(event)">
+
+            <input
+                type="text"
+                id="patientName"
+                placeholder="Patient Name"
+                required
+            >
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Phone Number"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Email Address"
+                required
+            >
+
+            <label>Appointment Date</label>
+
+            <input
+                type="date"
+                id="appointmentDate"
+                required
+            >
+
+            <select id="appointmentTime" required>
+
+                <option value="">
+                    Select Time
+                </option>
+
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>02:00 PM</option>
+                <option>04:00 PM</option>
+                <option>06:00 PM</option>
+
+            </select>
+
+            <button type="submit">
+                Confirm Appointment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    let selectedDoctorName = "";
+    let selectedSpeciality = "";
+
+    /* SHOW ADMIN */
+
+    function showAdmin() {
+        document.getElementById("userPage").style.display = "none";
+        document.getElementById("adminPage").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    /* SHOW USER */
+
+    function showUser() {
+        document.getElementById("adminPage").style.display = "none";
+        document.getElementById("userPage").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    /* OPEN BOOKING */
+
+    function openBooking(doctor, speciality) {
+
+        selectedDoctorName = doctor;
+        selectedSpeciality = speciality;
+
+        document.getElementById("selectedDoctor").innerHTML =
+            "<b>" + doctor + "</b><br>" + speciality;
+
+        document.getElementById("bookingModal").style.display = "flex";
+    }
+
+    /* CLOSE BOOKING */
+
+    function closeBooking() {
+        document.getElementById("bookingModal").style.display = "none";
+    }
+
+    /* CONFIRM APPOINTMENT */
+
+    function confirmBooking(event) {
+
+        event.preventDefault();
+
+        let patient =
+            document.getElementById("patientName").value;
+
+        let date =
+            document.getElementById("appointmentDate").value;
+
+        let time =
+            document.getElementById("appointmentTime").value;
+
+        let appointmentList =
+            document.getElementById("appointmentList");
+
+        let appointment =
+            document.createElement("div");
+
+        appointment.className = "appointment";
+
+        appointment.innerHTML = `
+            <h3>${selectedDoctorName}</h3>
+
+            <p>${selectedSpeciality}</p>
+
+            <p>
+                Patient: ${patient}
+            </p>
+
+            <p>
+                Date: ${date}
+            </p>
+
+            <p>
+                Time: ${time}
+            </p>
+
+            <p class="confirmed">
+                ✓ Confirmed
+            </p>
+        `;
+
+        appointmentList.appendChild(appointment);
+
+        closeBooking();
+
+        alert("Appointment booked successfully!");
+
+        document.querySelector("form").reset();
+    }
+
+
+    /* SEARCH DOCTORS */
+
+    function searchDoctors() {
+
+        let search =
+            document.getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+        let doctors =
+            document.querySelectorAll(".doctor");
+
+        doctors.forEach(function(doctor) {
+
+            let text =
+                doctor.innerText.toLowerCase();
+
+            if (text.includes(search)) {
+                doctor.style.display = "block";
+            } else {
+                doctor.style.display = "none";
+            }
+
+        });
+    }
+
+
+    /* SCROLL */
+
+    function scrollToDoctors() {
+
+        document.getElementById("doctors")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function scrollToAppointments() {
+
+        document.getElementById("appointments")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+
+    /* ADMIN APPROVE */
+
+    function approve(button) {
+
+        let row = button.parentElement.parentElement;
+
+        row.cells[5].innerHTML =
+            "<span style='color:green;font-weight:bold'>Confirmed</span>";
+
+        alert("Appointment confirmed.");
+    }
+
+
+    /* ADMIN REJECT */
+
+    function reject(button) {
+
+        let row = button.parentElement.parentElement;
+
+        row.cells[5].innerHTML =
+            "<span style='color:red;font-weight:bold'>Cancelled</span>";
+
+        alert("Appointment cancelled.");
+    }
+
+
+    /* ADD DOCTOR */
+
+    function addDoctor() {
+
+        let name =
+            prompt("Enter doctor name:");
+
+        if (!name) return;
+
+        let speciality =
+            prompt("Enter specialization:");
+
+        if (!speciality) return;
+
+        alert(
+            "Doctor added successfully!\n\n" +
+            name + "\n" +
+            speciality
+        );
+    }
+
+</script>
+
+</body>
+</html>
